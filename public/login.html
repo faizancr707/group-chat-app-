@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+</head>
+<body>
+
+<h2>Enter Username</h2>
+
+<form onsubmit="login(event)">
+  <input type="text" id="username" required />
+  <button type="submit">Login</button>
+</form>
+
+<script>
+  function login(e) {
+    e.preventDefault();
+    const username = document.getElementById("username").value;
+    localStorage.setItem("username", username);
+    window.location.href = "/";
+  }
+</script>
+
+</body>
+</html>

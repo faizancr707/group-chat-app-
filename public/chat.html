@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Group Chat</title>
+</head>
+<body>
+
+<h2>Group Chat</h2>
+
+<div id="chatBox"></div>
+
+<form action="/send" method="POST" onsubmit="attachUser()">
+  <input type="hidden" name="username" id="user" />
+  <input type="text" name="message" required />
+  <button type="submit">Send</button>
+</form>
+
+<script>
+  // redirect if not logged in
+  if (!localStorage.getItem("username")) {
+    window.location.href = "/login";
+  }
+
+  function attachUser() {
+    document.getElementById("user").value =
+      localStorage.getItem("username");
+  }
+
+  // load messages
+  fetch("/messages")
+    .then(res => res.json())
+    .then(data => {
+      const box = document.getElementById("chatBox");
+      data.forEach(m => {
+        const p = document.createElement("p");
+        p.innerHTML = `<b>${m.username}:</b> ${m.message}`;
+        box.appendChild(p);
+      });
+    });
+</script>
+
+</body>
+</html>
